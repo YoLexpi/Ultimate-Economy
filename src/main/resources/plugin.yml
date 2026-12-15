@@ -1,0 +1,27 @@
+name: UltimateEconomy
+version: '${version}'
+main: dev.yolexpi.ultimateeconomy.UltimateEconomyPlugin
+api-version: '1.21'
+softdepend: [PlaceholderAPI]
+description: All-in-one economy plugin for DSMP servers.
+author: YoLexpi
+website: https://github.com/YoLexpi/Ultimate-Economy
+
+commands:
+  ue:
+    description: Ultimate Economy administrative command.
+    usage: /ue features
+
+permissions:
+  ultimateeconomy.admin:
+    description: Full access to Ultimate Economy.
+    default: op
+    children:
+      ultimateeconomy.features.manage: true
+      ultimateeconomy.maintenance.bypass: true
+  ultimateeconomy.features.manage:
+    description: Open /ue features and change feature states.
+    default: false
+  ultimateeconomy.maintenance.bypass:
+    description: Use feature commands while they are in Maintenance.
+    default: false

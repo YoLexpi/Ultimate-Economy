@@ -1,0 +1,120 @@
+# Ultimate Economy - messages.yml
+# Every player-facing message is editable here.
+# Colors: use & codes like &a or &l, and hex colors like &#58E078.
+# Placeholders like %prefix%, %feature%, %state%, %page% are filled by the plugin.
+# Delete a message to fall back to its default.
+
+prefix: "&8[&6Ultimate Economy&8] &r"
+
+status:
+  enabled: "&aEnabled"
+  maintenance: "&eMaintenance"
+  disabled: "&cDisabled"
+
+command:
+  no-permission: "&cYou do not have permission to use this command."
+  only-players: "&cOnly players can open the features menu."
+  usage-features: "&cUsage: /ue features"
+  unknown-subcommand: "&cUnknown subcommand. Usage: /ue features"
+  help:
+    - "&8&m        &r &6Ultimate Economy &8&m        "
+    - "&e/ue features &7- Open the feature manager."
+    - "&8&m                                "
+
+feature:
+  no-permission: "&cYou do not have permission to use this command."
+  error: "&cAn error occurred while running this command."
+  maintenance: "&e%feature% &cin Maintenance"
+  toggle:
+    enabled: "%prefix%&f%feature% &7is now &aEnabled&7."
+    maintenance: "%prefix%&f%feature% &7is now in &eMaintenance&7."
+    disabled: "%prefix%&f%feature% &7is now &cDisabled&7."
+
+balance:
+  self: "%prefix%&fYour balance: &#00FC00$%money%"
+  other: "%prefix%&f%player%'s balance: &#00FC00$%money%"
+  not-found: "%prefix%&cPlayer %player% was not found."
+  usage: "%prefix%&cUsage: /bal [player]"
+  only-players: "%prefix%&cOnly players can check their own balance."
+
+sell:
+  title: "&8Sell Items"
+  button:
+    name: "&aClick Too sell"
+    lore:
+      - "&7Sell value: &#00FC00$%money%"
+  sold: "%prefix%&fYou sold items for &#00FC00$%money%&f."
+  nothing: "%prefix%&cThere is nothing to sell."
+  unsellable: "%prefix%&cThat item cannot be sold."
+  only-players: "%prefix%&cOnly players can use /sell."
+  usage: "%prefix%&cUsage: /sell"
+
+menu:
+  main-title: "&8Ultimate Economy &7• &fFeatures"
+  detail-title: "&8» &f%feature%"
+  header:
+    name: "&6Ultimate Economy &7• &fFeatures"
+    lore:
+      - "&7Manage which features are available."
+      - "&7Registered features: &f%count%"
+  empty:
+    name: "&7No features yet"
+    lore:
+      - "&8New features will appear here"
+      - "&8as they are added."
+  page:
+    name: "&fPage &e%page% &7of &f%pages%"
+    lore:
+      - "&7Showing &f%shown% &7of &f%total% &7features."
+  previous:
+    name: "&aPrevious Page"
+    lore:
+      - "&7Go to page &f%page%&7."
+  next:
+    name: "&aNext Page"
+    lore:
+      - "&7Go to page &f%page%&7."
+  feature:
+    name: "&6%feature%"
+    description-format: "&7%line%"
+    status: "&7Status: %status%"
+    controls:
+      - "&eLeft-click &7to manage"
+      - "&eRight-click &7to toggle Maintenance"
+      - "&eShift-right-click &7to toggle Disable"
+  detail:
+    description-format: "&7%line%"
+    status: "&7Status: %status%"
+    id: "&8ID: %id%"
+    maintenance:
+      name: "&eMaintenance"
+      lore:
+        - "&7Pauses this feature for players."
+        - "&7Its commands stay registered and answer with:"
+        - "%maintenance-message%"
+        - "&7Admins with bypass permission can still"
+        - "&7use the feature and its commands."
+        - ""
+        - "&7State: %state%"
+        - "%click%"
+      state-active: "&eActive"
+      state-inactive: "&8Inactive"
+      click-turn-off: "&eClick to turn Maintenance off."
+      click-turn-on: "&eClick to turn Maintenance on."
+    disable:
+      name: "&cDisable"
+      lore:
+        - "&7Removes this feature's commands."
+        - "&7Nobody can use them until you enable"
+        - "&7the feature again."
+        - ""
+        - "&7State: %state%"
+        - "%click%"
+      state-active: "&cActive"
+      state-inactive: "&8Inactive"
+      click-enable: "&aClick to enable this feature."
+      click-disable: "&cClick to disable this feature."
+    back:
+      name: "&fBack"
+      lore:
+        - "&7Return to the feature list."

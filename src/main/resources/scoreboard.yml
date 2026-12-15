@@ -1,0 +1,33 @@
+# Ultimate Economy - scoreboard.yml
+# Sidebar scoreboard shown to every online player while the Scoreboard feature is enabled.
+#
+# Easy customization:
+# - Change the title text and its two gradient colors below.
+# - Add, remove or reorder any line in "lines". Up to 15 lines are shown.
+# - Use "" for an empty spacer line.
+# - Colors: &a, &l, etc. or hex colors like &#00FC00.
+# - Built-in placeholder: %ue_money% shows the player's money (for example 2.3M).
+# - Any other %placeholder% is resolved through PlaceholderAPI on every update (if installed).
+#   Example: "%player_name%" or "%server_online%".
+#   Without PlaceholderAPI, unknown placeholders stay as plain text.
+# - update-interval is the refresh time in ticks (20 ticks = 1 second).
+# - Money is live through %ue_money%. The other stat values below are sample text
+#   until those stats features exist.
+
+update-interval: 20
+
+title:
+  text: "Ultimate Economy"
+  gradient:
+    enabled: true
+    from: "#58E078"
+    to: "#1F8C54"
+
+lines:
+  - ""
+  - "&#00FC00&l$ &fMoney:&#00FC00 $%ue_money%"
+  - "&#A303F9★ &fShards:&#A303F9 2,450"
+  - "&#FC0000⚔ &fKills:&#FC0000 18"
+  - "&#F97603☠ &fDeaths:&#F97603 3"
+  - "&#FCE300⌚ &fPlaytime:&#FCE300 2h 14m"
+  - "&#00A4FC⚑ &fTeam:&#00A4FC Crimson"

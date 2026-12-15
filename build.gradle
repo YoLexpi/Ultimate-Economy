@@ -1,0 +1,53 @@
+plugins {
+    id 'java'
+}
+
+group = 'dev.yolexpi'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = uri('https://repo.papermc.io/repository/maven-public/')
+    }
+    maven {
+        name = 'placeholderapi'
+        url = uri('https://repo.extendedclip.com/releases/')
+    }
+}
+
+dependencies {
+    // Compile against the oldest supported API, then run on Paper 1.21.11 through 26.x.
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly('me.clip:placeholderapi:2.12.3') {
+        transitive = false
+    }
+    testImplementation 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+tasks.processResources {
+    filesMatching('plugin.yml') {
+        expand(version: project.version)
+    }
+}
+
+tasks.jar {
+    archiveFileName = 'complete.jar'
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
