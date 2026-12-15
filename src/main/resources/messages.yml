@@ -1,7 +1,7 @@
 # Ultimate Economy - messages.yml
 # Every player-facing message is editable here.
 # Colors: use & codes like &a or &l, and hex colors like &#58E078.
-# Placeholders like %prefix%, %feature%, %state%, %page% are filled by the plugin.
+# Placeholders like %prefix%, %feature%, %state%, %page%, %target%, %permission%, %rank%, %player% are filled by the plugin.
 # Delete a message to fall back to its default.
 
 prefix: "&8[&6Ultimate Economy&8] &r"
@@ -15,10 +15,13 @@ command:
   no-permission: "&cYou do not have permission to use this command."
   only-players: "&cOnly players can open the features menu."
   usage-features: "&cUsage: /ue features"
-  unknown-subcommand: "&cUnknown subcommand. Usage: /ue features"
+  unknown-subcommand: "&cUnknown subcommand. Usage: /ue features or /ue perms"
   help:
     - "&8&m        &r &6Ultimate Economy &8&m        "
     - "&e/ue features &7- Open the feature manager."
+    - "&e/ue perms &7- Open the permission manager."
+    - "&e/ue perms [player/rank] [permission] [true|false] &7- Set a permission."
+    - "&e/ue perms [player] rank [rankname|none] &7- Assign a rank."
     - "&8&m                                "
 
 feature:
@@ -118,3 +121,48 @@ menu:
       name: "&fBack"
       lore:
         - "&7Return to the feature list."
+
+permissions:
+  no-permission: "&cYou do not have permission to manage permissions."
+  only-players: "&cOnly players can open the permission dialog."
+  disabled: "%prefix%&cPermission Manager is disabled."
+  maintenance: "%prefix%&cPermission Manager is in Maintenance."
+  error: "%prefix%&cCould not open the permission dialog."
+  unknown-target: "%prefix%&cUnknown player or rank: %target%"
+  unknown-rank: "%prefix%&cUnknown rank: %rank%"
+  invalid-permission: "%prefix%&c'%permission%' is not a valid permission node."
+  invalid-value: "%prefix%&cValue must be true or false."
+  usage: "%prefix%&cUsage: /ue perms [player/rank] [permission] [true|false]"
+  usage-rank: "%prefix%&cUsage: /ue perms [player] rank [rankname|none]"
+  set-true: "%prefix%&fSet &e%permission% &fto &atrue &7for &f%target%&7."
+  set-false: "%prefix%&fSet &e%permission% &fto &cfalse &7for &f%target%&7."
+  rank-set: "%prefix%&fGave rank &e%rank% &fto &f%player%&7."
+  rank-cleared: "%prefix%&fRemoved the rank from &f%player%&7."
+  preset-applied: "%prefix%&fApplied &e%preset% &7to rank &f%rank%&7."
+  dialog:
+    dashboard-title: "&#58E078&lPermission Manager"
+    dashboard-hint: "&7Click a rank to edit its permissions. Presets have ready-made permissions."
+    dashboard-summary: "&8%ranks% ranks • %presets% presets • %permissions% permissions"
+    rank-button-tooltip: "&7Click to edit this rank."
+    preset-button-tooltip: "&7Click to apply this premade permission set to rank &f%rank%&7."
+    rank-summary: "&a%enabled% enabled &8• &c%disabled% disabled &8• &7%total% permissions"
+    search-results: "&7Search: &f%query% &8• &7Showing %shown% of %total%"
+    no-results: "&7No permissions match. Type a node with a dot (like &fmyplugin.node&7) to add it."
+    rank-hint: "&7Click a permission to turn it on or off. Type in the search box, then click Search."
+    search-label: "&7Search permissions"
+    search-button: "&b&lSearch"
+    search-tooltip: "&7Show permissions that contain the search text."
+    toggle-on-tooltip: "&7Currently &aON &7for this rank. Click to turn it &coff&7."
+    toggle-off-tooltip: "&7Currently &cOFF &7for this rank. Click to turn it &aon&7."
+    custom-tooltip: "&eCustom permission &7(not in the known list)."
+    back-button: "&fBack to Ranks"
+    back-tooltip: "&7Return to the rank list."
+    close-button: "&fClose"
+    close-tooltip: "&7Close the permission manager."
+    preset-confirm: "&7Apply &e%preset% &7to rank &e%rank%&7?"
+    preset-replace: "&cThis replaces the rank's current permissions with the preset."
+    preset-summary: "&a%enabled% enabled &8• &c%disabled% disabled"
+    apply-preset-button: "&a&lApply Preset"
+    apply-preset-tooltip: "&7Replace the rank's permissions with this preset."
+    cancel-button: "&fCancel"
+    cancel-tooltip: "&7Go back without changing the rank."

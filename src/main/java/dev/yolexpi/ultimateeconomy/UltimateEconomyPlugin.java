@@ -18,6 +18,8 @@ import dev.yolexpi.ultimateeconomy.money.MoneyService;
 import dev.yolexpi.ultimateeconomy.money.SellMenuListener;
 import dev.yolexpi.ultimateeconomy.money.SellPrices;
 import dev.yolexpi.ultimateeconomy.money.SellService;
+import dev.yolexpi.ultimateeconomy.permission.PermissionManager;
+import dev.yolexpi.ultimateeconomy.permission.PermissionService;
 import dev.yolexpi.ultimateeconomy.scoreboard.ScoreboardConfig;
 import dev.yolexpi.ultimateeconomy.scoreboard.ScoreboardService;
 import dev.yolexpi.ultimateeconomy.tablist.TablistConfig;
@@ -36,6 +38,8 @@ public final class UltimateEconomyPlugin extends JavaPlugin {
     private SellService sellService;
     private ScoreboardService scoreboardService;
     private TablistService tablistService;
+    private PermissionManager permissionManager;
+    private PermissionService permissionService;
     private BukkitTask moneySaveTask;
 
     @Override
@@ -51,8 +55,12 @@ public final class UltimateEconomyPlugin extends JavaPlugin {
         moneySaveTask = getServer().getScheduler().runTaskTimer(this, moneyService::saveIfDirty, 600L, 600L);
         SellPrices sellPrices = SellPrices.load(dataFolder, getLogger());
         sellService = new SellService(this, moneyService, sellPrices, messages);
+        permissionManager = new PermissionManager(dataFolder, getLogger());
 
         registerFeatures();
+
+        permissionService = new PermissionService(this, featureService, permissionManager, messages);
+        permissionService.start();
 
         getServer().getPluginManager().registerEvents(new FeatureMenuListener(featureService, featureMenu, messages), this);
         getServer().getPluginManager().registerEvents(new SellMenuListener(sellService), this);
@@ -80,6 +88,13 @@ public final class UltimateEconomyPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (permissionService != null) {
+            permissionService.shutdown();
+            permissionService = null;
+        }
+        if (permissionManager != null) {
+            permissionManager = null;
+        }
         if (moneySaveTask != null) {
             moneySaveTask.cancel();
             moneySaveTask = null;
@@ -117,6 +132,11 @@ public final class UltimateEconomyPlugin extends JavaPlugin {
                         Material.PLAYER_HEAD)
                 .defaultState(FeatureState.ENABLED)
                 .build());
+        featureService.register(Feature.builder("permissions", "Permission Manager",
+                        "Ranks, presets and per-player permissions in an in-game dialog.",
+                        Material.NAME_TAG)
+                .defaultState(FeatureState.ENABLED)
+                .build());
         featureService.register(Feature.builder("money", "Money",
                         "A currency with /bal, /sell and a live scoreboard balance.",
                         Material.GOLD_INGOT)
@@ -132,5 +152,9 @@ public final class UltimateEconomyPlugin extends JavaPlugin {
 
     public FeatureMenu getFeatureMenu() {
         return featureMenu;
+    }
+
+    public PermissionService getPermissionService() {
+        return permissionService;
     }
 }

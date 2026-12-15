@@ -1,0 +1,58 @@
+# Ultimate Economy - permissions.yml
+# Permission ranks, presets and player assignments for the Permission Manager.
+# Use /ue perms in game, or stop the server before editing this file.
+# Each permission entry is a node with true (grant) or false (deny).
+# Examples:
+#   permissions:
+#   - "ultimateeconomy.*: true"
+#   - "minecraft.command.gamemode: false"
+# Saved entries use the form  - 'node': true  (one entry per line).
+# Applying a preset replaces the target rank's permissions.
+# Player layers: default rank, then assigned rank, then direct player permissions.
+
+default-rank: default
+
+ranks:
+  default:
+    name: Default
+    color: "#AAAAAA"
+    permissions: []
+  vip:
+    name: VIP
+    color: "#55FFFF"
+    permissions: []
+  moderator:
+    name: Moderator
+    color: "#FFAA00"
+    permissions:
+    - ultimateeconomy.features.manage: true
+    - ultimateeconomy.permissions.manage: true
+    - ultimateeconomy.maintenance.bypass: true
+  admin:
+    name: Admin
+    color: "#FF5555"
+    permissions:
+    - '*': true
+
+presets:
+  player:
+    name: Preset Player
+    rank: default
+    color: "#AAAAAA"
+    permissions: []
+  moderator:
+    name: Preset Moderator
+    rank: moderator
+    color: "#FFAA00"
+    permissions:
+    - ultimateeconomy.features.manage: true
+    - ultimateeconomy.permissions.manage: true
+    - ultimateeconomy.maintenance.bypass: true
+  admin:
+    name: Preset Admin
+    rank: admin
+    color: "#FF5555"
+    permissions:
+    - '*': true
+
+players: {}

@@ -10,7 +10,7 @@ website: https://github.com/YoLexpi/Ultimate-Economy
 commands:
   ue:
     description: Ultimate Economy administrative command.
-    usage: /ue features
+    usage: /ue features | /ue perms [player/rank] [permission] [true|false]
 
 permissions:
   ultimateeconomy.admin:
@@ -18,9 +18,13 @@ permissions:
     default: op
     children:
       ultimateeconomy.features.manage: true
+      ultimateeconomy.permissions.manage: true
       ultimateeconomy.maintenance.bypass: true
   ultimateeconomy.features.manage:
     description: Open /ue features and change feature states.
+    default: false
+  ultimateeconomy.permissions.manage:
+    description: Open the Permission Manager and use /ue perms.
     default: false
   ultimateeconomy.maintenance.bypass:
     description: Use feature commands while they are in Maintenance.
