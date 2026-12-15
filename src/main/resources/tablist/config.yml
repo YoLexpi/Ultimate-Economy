@@ -1,0 +1,38 @@
+# Ultimate Economy - tablist/config.yml
+# The player list shown when you press TAB, while the Tablist feature is enabled.
+#
+# Easy customization:
+# - Edit "header" (above the player list) and "footer" (below the player list).
+# - Each list item is one line. Use "" for an empty spacer line.
+# - Colors: &a, &l, etc. or hex colors like &#00FC00.
+# - Built-in placeholders update live:
+#     %player%        player name (viewer in header/footer, each row in player-list)
+#     %online%        number of online players
+#     %max_online%    server player limit
+#     %ping%          player ping in milliseconds
+#     %ue_money%      player's money in short form (for example $2.3M)
+# - Any other %placeholder% is resolved through PlaceholderAPI on every update (if installed).
+#   Example: "%player_name%", "%server_online%" or "%luckperms_prefix%".
+#   Without PlaceholderAPI, unknown placeholders stay as plain text.
+# - update-interval is the refresh time in ticks (20 ticks = 1 second).
+
+update-interval: 20
+
+header:
+  - "&#58E078&lUltimate Economy"
+  - "&7Welcome, &f%player% &8• &7Balance: &#00FC00$%ue_money%"
+  - ""
+
+footer:
+  - ""
+  - "&7Online: &#00FC00%online% &8/ &f%max_online% &8• &7Ping: &#00FC00%ping%ms"
+  - "&#1F8C54Ultimate Economy &8• &7Economy SMP"
+
+player-list:
+  # Format for each player's row in the list. Set to "" to keep normal names.
+  # Placeholders apply to that player: %player% is their name and %ue_money% is their balance.
+  # With PlaceholderAPI you can add ranks, for example:
+  # format: "%luckperms_prefix%&f%player% &8• &#00FC00$%ue_money%"
+  format: "&f%player% &8• &#00FC00$%ue_money%"
+  # Sort the player list: "name" (A-Z), "money" (richest first) or "none".
+  sort: "name"

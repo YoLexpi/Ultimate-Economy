@@ -6,6 +6,8 @@ import dev.yolexpi.ultimateeconomy.feature.FeatureState;
 import dev.yolexpi.ultimateeconomy.feature.FeatureStateListener;
 import dev.yolexpi.ultimateeconomy.money.MoneyFormat;
 import dev.yolexpi.ultimateeconomy.money.MoneyService;
+import dev.yolexpi.ultimateeconomy.placeholder.PlaceholderResolver;
+import dev.yolexpi.ultimateeconomy.placeholder.Placeholders;
 import dev.yolexpi.ultimateeconomy.util.Text;
 import io.papermc.paper.scoreboard.numbers.NumberFormat;
 import java.util.ArrayList;
@@ -70,16 +72,7 @@ public final class ScoreboardService implements Listener {
         this.featureService = Objects.requireNonNull(featureService, "featureService");
         this.config = Objects.requireNonNull(config, "config");
         this.moneyService = Objects.requireNonNull(moneyService, "moneyService");
-        this.placeholders = createResolver(plugin);
-    }
-
-    private static PlaceholderResolver createResolver(Plugin plugin) {
-        if (plugin.getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
-            plugin.getLogger().info("PlaceholderAPI found. Scoreboard placeholders will update live.");
-            return new PlaceholderApiResolver();
-        }
-        plugin.getLogger().info("PlaceholderAPI not found. Only built-in placeholders like %ue_money% are resolved.");
-        return (player, text) -> text;
+        this.placeholders = Placeholders.create(plugin, "Scoreboard");
     }
 
     public void start() {

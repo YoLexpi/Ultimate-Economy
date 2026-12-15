@@ -24,7 +24,10 @@ public final class ConfigFiles {
             return true;
         }
         try {
-            Files.createDirectories(dataFolder);
+            Path parent = target.getParent();
+            if (parent != null) {
+                Files.createDirectories(parent);
+            }
             try (InputStream input = anchor.getResourceAsStream("/" + resourceName)) {
                 if (input == null) {
                     logger.severe("Bundled resource /" + resourceName + " is missing.");

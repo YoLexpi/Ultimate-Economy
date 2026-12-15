@@ -2,39 +2,44 @@
 
 An all-in-one economy plugin for DSMP servers, built step by step for **Paper 1.21.11 – 26.4**.
 
-Current milestone: the feature manager at `/ue features`, the configurable **Scoreboard**, and the first currency, **Money** (`/bal`, `/sell`). The production jar registers two real features and contains **no placeholder features**.
+Current milestone: the feature manager at `/ue features`, the configurable **Scoreboard** and **Tablist**, and the first currency, **Money** (`/bal`, `/sell`). The production jar registers three real features and contains **no placeholder features**.
 
 Normal feature commands are unprefixed (for example `/bal` and `/sell`). Administrative commands use `/ue`.
 
 ## Features
 
 - **Scoreboard** (passive, enabled by default): an old DonutSMP-style sidebar for every player. It has a money-green gradient title and `Money`, `Shards`, `Kills`, `Deaths`, `Playtime` and `Team`. The Money line is live through `%ue_money%`; the other stat values are sample text until those features exist.
+- **Tablist** (passive, enabled by default): an economy SMP player list. The header has a green title and a welcome line with the player's name and live balance. The footer shows the live online count, player limit, ping and the server tagline. Player rows show `Name • $Money`, sorted A–Z by default. Header, footer, row format and sorting are configurable in `plugins/UltimateEconomy/tablist/config.yml`, and values refresh live.
 - **Money** (enabled by default): the first currency.
   - `/bal` sends only you a private chat message with your balance. `/bal <player>` shows another player's balance.
   - `/sell` opens a double chest menu with a lime glass pane in the bottom-right corner. Its lore shows how much you will get for the items inside. Clicking it sells all items and keeps the menu open. Closing the menu with E or ESC sells everything that is still inside.
   - Sell prices are configurable in `sell.yml`; balances and account links are saved in `balances.yml` with an automatic backup.
   - Works on online-mode, offline-mode and mixed (premium + cracked) servers without extra setup.
-- Fully configurable in `plugins/UltimateEconomy/scoreboard.yml`: title text, gradient colours, update speed and every line.
-- Optional **PlaceholderAPI** support: `%placeholders%` are resolved on every refresh, so values update live.
+- Fully configurable in `plugins/UltimateEconomy/scoreboard.yml` (title text, gradient colours, update speed, lines) and `plugins/UltimateEconomy/tablist/config.yml` (header, footer, player row format, sorting, update speed).
+- Optional **PlaceholderAPI** support: `%placeholders%` are resolved on every refresh for the Scoreboard and Tablist, so values update live.
 - All player-facing text (commands, menus, states, sell menu, maintenance message) is configurable in `plugins/UltimateEconomy/messages.yml`.
 
 ## Screenshots
 
-> These images are rendered previews built from data captured from a real Paper 1.21.11 server. They are not raw in-game client screenshots. Images that show `Test Feature` use a local test harness; that feature is **not** included in `complete.jar`. The Scoreboard sidebar image is rendered from the live objective and team packets of the production jar with the default `scoreboard.yml` and a sample balance of `2,349,999` to show `%ue_money%` formatting.
+> These images are rendered previews built from data captured from a real Paper 1.21.11 server. They are not raw in-game client screenshots. Images that show `Test Feature` use a local test harness; that feature is **not** included in `complete.jar`. The Scoreboard sidebar image is rendered from the live objective and team packets of the production jar with the default `scoreboard.yml` and a sample balance of `2,349,999` to show `%ue_money%` formatting. The Tablist preview uses the production jar with the default `tablist/config.yml`; its header, footer and player rows come from live tablist packets, with sample balances to show money formatting. Its overlay layout is stylized for readability.
 
 ### Default `/ue features` menu (production jar)
 
-![Features menu showing Scoreboard and Money with the Money tooltip](docs/screenshots/features-menu.png)
+![Features menu showing Scoreboard, Tablist and Money with the Tablist tooltip](docs/screenshots/features-menu.png)
 
 ### Default Scoreboard sidebar (production jar, default `scoreboard.yml`)
 
 ![Rendered sidebar preview with green gradient title, live money and five sample stat lines](docs/screenshots/scoreboard-preview.png)
 
+### Default Tablist (production jar, default `tablist/config.yml`)
+
+![Rendered tablist preview with green title, welcome line, three player rows and online/ping footer](docs/screenshots/tablist-preview.png)
+
 ### Scoreboard detail menu (production jar)
 
 ![Scoreboard detail menu with Status Enabled and its tooltip](docs/screenshots/feature-scoreboard-detail.png)
 
-### Feature detail controls (test-harness feature; Scoreboard and Money have the same detail controls)
+### Feature detail controls (test-harness feature; Scoreboard, Tablist and Money have the same detail controls)
 
 ![Detail menu with Maintenance active and its tooltip](docs/screenshots/feature-detail-maintenance.png)
 
@@ -45,6 +50,7 @@ Normal feature commands are unprefixed (for example `/bal` and `/sell`). Adminis
 On first start the plugin creates `plugins/UltimateEconomy/` with:
 
 - `scoreboard.yml` — sidebar title, gradient, update interval and lines.
+- `tablist/config.yml` — tablist header, footer, player row format, sorting and update interval.
 - `messages.yml` — every message and menu text sent to players.
 - `sell.yml` — item sell prices for `/sell`.
 - `balances.yml` — saved player balances, last known names and account links. A backup is kept in `balances.yml.bak`. Edit it only while the server is stopped.
@@ -98,15 +104,74 @@ The sidebar refreshes every `update-interval` ticks. Joins, quits and feature-st
 
 If an older build already created `scoreboard.yml`, the plugin does not overwrite it. Change the Money line to `- "&#00FC00&l$ &fMoney:&#00FC00 $%ue_money%"` to replace the old sample amount with live money.
 
+### `tablist/config.yml`
+
+The tablist file lives at `plugins/UltimateEconomy/tablist/config.yml`. Default file:
+
+```yaml
+update-interval: 20
+
+header:
+  - "&#58E078&lUltimate Economy"
+  - "&7Welcome, &f%player% &8• &7Balance: &#00FC00$%ue_money%"
+  - ""
+
+footer:
+  - ""
+  - "&7Online: &#00FC00%online% &8/ &f%max_online% &8• &7Ping: &#00FC00%ping%ms"
+  - "&#1F8C54Ultimate Economy &8• &7Economy SMP"
+
+player-list:
+  format: "&f%player% &8• &#00FC00$%ue_money%"
+  sort: "name"
+```
+
+| Key | Purpose |
+| --- | --- |
+| `update-interval` | Refresh time in ticks. `20` ticks = 1 second. Values below `1` fall back to `20`. |
+| `header` | Lines above the player list, top to bottom. Each list item is one line; `""` gives an empty spacer line. |
+| `footer` | Lines below the player list, top to bottom. |
+| `player-list.format` | Format for each player's row. Set to `""` to keep normal names. |
+| `player-list.sort` | `name` (A–Z), `money` (richest first) or `none` (vanilla order). A missing value uses `none`; an unknown value logs a warning and uses `none`. |
+
+Formatting:
+
+- `&` colour codes (`&a`, `&l`, `&r`, and so on) and hex colours (`&#RRGGBB`) work the same as in `scoreboard.yml`.
+- Built-in placeholders update live on every refresh:
+  - `%player%` — the viewer's name in header/footer; the row player's name in `player-list.format`.
+  - `%online%` — number of online players.
+  - `%max_online%` — server player limit.
+  - `%ping%` — ping in milliseconds (viewer in header/footer, row player in `player-list.format`).
+  - `%ue_money%` (alias `%ultimateeconomy_money%`) — money in short form: `1K`, `2.3M`, `4.3B`, `1.5T`. It works even when PlaceholderAPI is not installed.
+- Any other `%placeholder%` is resolved through **PlaceholderAPI** on every refresh if PlaceholderAPI is installed. In header/footer it resolves for the viewer; in `player-list.format` it resolves for that listed player, so per-player placeholders (for example `%luckperms_prefix%` or `%player_name%`) differ per row. Without PlaceholderAPI, unknown placeholders stay as plain text.
+- Player rows cannot contain line breaks; a formatted row name that is blank after removing colours falls back to the plain player name.
+- Joins, quits and feature-state changes refresh the tablist immediately. Other changes (money, PlaceholderAPI values) appear on the next refresh.
+
+The default design:
+
+- **Header:** bold `#58E078` title `Ultimate Economy`, a welcome line with the player's name and `#00FC00` balance, then a spacer.
+- **Player list:** white player name, gray dot and `#00FC00` money, sorted A–Z.
+- **Footer:** spacer, online count and ping with `#00FC00` values, then `#1F8C54` `Ultimate Economy` with an `Economy SMP` tagline.
+
+The sorting order is shared: every player sees the rows in the same order, and each row is formatted for the player it belongs to.
+
+Feature states:
+
+- **Enabled:** every player sees the custom header, footer, player rows and sorting.
+- **Maintenance:** normal players see the vanilla tablist (no custom header/footer). Bypass staff still see the custom header/footer, but player rows and sorting reset to vanilla for everyone.
+- **Disabled:** the vanilla tablist is restored for everyone. Enabling it again restores the custom tablist.
+
+`tablist/config.yml` is optional to edit: if a key is missing or invalid, the plugin logs a warning and uses a safe fallback. Restart the server after editing it.
+
 ### Money formatting
 
 | Where | Decimals | Example for `4349999999` |
 | --- | --- | --- |
-| Scoreboard `%ue_money%` | At most 1 decimal, truncated | `4.3B` (not `4.34B`) |
+| Scoreboard and Tablist `%ue_money%` | At most 1 decimal, truncated | `4.3B` (not `4.34B`) |
 | `/bal`, sell lore and sell messages | At most 2 decimals, truncated | `4.34B` |
 
 - Suffixes are `K` (thousand), `M` (million), `B` (billion) and `T` (trillion). Larger amounts continue with `T`, for example `1200T`.
-- Amounts are cut off, never rounded up, so `2,349,999` shows as `2.3M` on the scoreboard and `2.34M` in `/bal`.
+- Amounts are cut off, never rounded up, so `2,349,999` shows as `2.3M` on the scoreboard and tablist and `2.34M` in `/bal`.
 - Trailing zero decimals are removed: `1000` shows as `1K`, and `4340000000` shows as `4.34B` in `/bal`.
 - Amounts below `1000` are shown as whole numbers, for example `$600`.
 
@@ -202,18 +267,19 @@ Formatting uses the same `&` codes and `&#RRGGBB` hex colours as `scoreboard.yml
 
 `/ue features` opens a chest menu that lists every registered feature with its own item, name, short description, status and controls.
 
-The production jar currently registers two features:
+The production jar currently registers three features:
 
 - **Scoreboard** (passive, no commands).
+- **Tablist** (passive, no commands).
 - **Money** (`/bal` and `/sell`).
 
 Each feature can be in one of three states:
 
 | State | Commands | Behaviour |
 | --- | --- | --- |
-| **Enabled** | Registered | Works normally. Scoreboard: every player sees the sidebar. Money: `/bal` and `/sell` work. |
-| **Maintenance** | Still registered | Command features answer `<Feature name> in Maintenance`; staff with a bypass permission can still use them. Scoreboard: only staff with a bypass permission see the sidebar. Money: other players see `Money in Maintenance`; bypass staff can still use `/bal` and `/sell`. |
-| **Disabled** | Removed | Commands are removed from the command map (including aliases and namespaced entries) until the feature is enabled again. Scoreboard: the sidebar is removed for everyone. Money: `/bal` and `/sell` are removed; saved balances stay. |
+| **Enabled** | Registered | Works normally. Scoreboard: every player sees the sidebar. Tablist: every player sees the custom header, footer, player rows and sorting. Money: `/bal` and `/sell` work. |
+| **Maintenance** | Still registered | Command features answer `<Feature name> in Maintenance`; staff with a bypass permission can still use them. Scoreboard: only staff with a bypass permission see the sidebar. Tablist: only staff with a bypass permission see the custom header/footer; player rows and sorting reset to vanilla for everyone. Money: other players see `Money in Maintenance`; bypass staff can still use `/bal` and `/sell`. |
+| **Disabled** | Removed | Commands are removed from the command map (including aliases and namespaced entries) until the feature is enabled again. Scoreboard: the sidebar is removed for everyone. Tablist: the vanilla tablist is restored for everyone. Money: `/bal` and `/sell` are removed; saved balances stay. |
 
 ### Controls
 
@@ -245,8 +311,8 @@ Only real registered features appear in the menu.
 | --- | --- | --- |
 | `ultimateeconomy.admin` | OP | Full access. Grants the two nodes below. |
 | `ultimateeconomy.features.manage` | No | Open `/ue features` and change states. |
-| `ultimateeconomy.maintenance.bypass` | No | Bypass Maintenance for all features (including seeing the Scoreboard and using `/bal` and `/sell`). |
-| `ultimateeconomy.maintenance.bypass.<featureId>` | No | Bypass Maintenance for one feature, for example `ultimateeconomy.maintenance.bypass.scoreboard` or `ultimateeconomy.maintenance.bypass.money`. |
+| `ultimateeconomy.maintenance.bypass` | No | Bypass Maintenance for all features (including seeing the Scoreboard and Tablist and using `/bal` and `/sell`). |
+| `ultimateeconomy.maintenance.bypass.<featureId>` | No | Bypass Maintenance for one feature, for example `ultimateeconomy.maintenance.bypass.scoreboard`, `ultimateeconomy.maintenance.bypass.tablist` or `ultimateeconomy.maintenance.bypass.money`. |
 
 Permission checks go through `PermissionNodes`, so a custom permission manager (planned) only needs to be wired in there.
 
@@ -258,6 +324,7 @@ Feature states are saved in `plugins/UltimateEconomy/features.yml`:
 features:
   money: enabled
   scoreboard: enabled
+  tablist: enabled
 ```
 
 Valid values are `enabled`, `maintenance` and `disabled`. States survive restarts, and the file is written safely the same way as `balances.yml`. Disabled features do not register their commands on startup.
@@ -266,8 +333,8 @@ Valid values are `enabled`, `maintenance` and `disabled`. States survive restart
 
 PlaceholderAPI is optional. The plugin declares it as a soft dependency in `plugin.yml` and hooks into it when it is present:
 
-- With PlaceholderAPI installed: title and sidebar lines are resolved on every refresh, so placeholder values such as `%player_name%` change live. The built-in `%ue_money%` placeholder is always resolved by Ultimate Economy itself first.
-- Without PlaceholderAPI: the plugin enables normally, `%ue_money%` still shows live money, and unknown placeholders stay as plain text.
+- With PlaceholderAPI installed: Scoreboard lines and Tablist header, footer and player rows are resolved on every refresh, so placeholder values such as `%player_name%` or per-row rank prefixes change live. Built-in placeholders (including `%ue_money%`, `%player%`, `%online%`, `%max_online%` and `%ping%`) are always resolved by Ultimate Economy itself first.
+- Without PlaceholderAPI: the plugin enables normally, Scoreboard `%ue_money%` and all built-in Tablist placeholders still update live, and unknown placeholders stay as plain text.
 
 ## Adding a feature
 
@@ -294,7 +361,7 @@ The registry rejects duplicate feature IDs and duplicate command names or aliase
 
 ## Compatibility and build
 
-- **Server versions:** Paper 1.21.11 through 26.4. Tested in-game on Paper 1.21.11 (offline-mode server) with real bot clients: mixing online and offline UUIDs of one player, case-insensitive offline names, `/bal`, `/sell`, logout and server stop with items in the sell menu, persistence after restart, and restoring a damaged `balances.yml` from backup. Online-mode tests on Paper 1.21.11 (console and test harness, no premium client) passed for name changes, balance lookups and online/offline UUID linking. On Paper 26.4, startup, command registration, console `/bal`, UUID linking, Money feature-state toggles and loading an older `balances.yml` passed (alpha at the time of testing). Scoreboard API checks passed on Paper 26.1.2, 26.2, 26.3 and 26.4 in the Scoreboard milestone.
+- **Server versions:** Paper 1.21.11 through 26.4. Tested in-game on Paper 1.21.11 (offline-mode server) with real bot clients: mixing online and offline UUIDs of one player, case-insensitive offline names, `/bal`, `/sell`, logout and server stop with items in the sell menu, persistence after restart, and restoring a damaged `balances.yml` from backup. Online-mode tests on Paper 1.21.11 (console and test harness, no premium client) passed for name changes, balance lookups and online/offline UUID linking. On Paper 26.4, startup, command registration, console `/bal`, UUID linking, Money feature-state toggles and loading an older `balances.yml` passed (alpha at the time of testing). Scoreboard API checks passed on Paper 26.1.2, 26.2, 26.3 and 26.4 in the Scoreboard milestone. Tablist was bot-tested in-game on Paper 1.21.11: default header/footer colours, live balance/online count/ping, A–Z and money sorting, PlaceholderAPI per-viewer and per-row placeholders, and Maintenance/Disable/Enable behaviour. On Paper 26.4, startup without PlaceholderAPI, creating `tablist/config.yml`, feature-state toggles and console commands passed.
 - **Java:** plugin classes target Java 21. Paper 1.21.11 runs on Java 21; Paper 26.x needs Java 25.
 - **Compile API:** `io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT`.
 - **PlaceholderAPI:** optional `softdepend`; compiled against `me.clip:placeholderapi:2.12.3`.

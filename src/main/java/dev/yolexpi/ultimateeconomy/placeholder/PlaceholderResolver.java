@@ -1,9 +1,9 @@
-package dev.yolexpi.ultimateeconomy.scoreboard;
+package dev.yolexpi.ultimateeconomy.placeholder;
 
 import org.bukkit.entity.Player;
 
 /**
- * Resolves placeholders in scoreboard text for one player.
+ * Resolves placeholders in display text for one player.
  */
 @FunctionalInterface
 public interface PlaceholderResolver {

@@ -20,6 +20,8 @@ import dev.yolexpi.ultimateeconomy.money.SellPrices;
 import dev.yolexpi.ultimateeconomy.money.SellService;
 import dev.yolexpi.ultimateeconomy.scoreboard.ScoreboardConfig;
 import dev.yolexpi.ultimateeconomy.scoreboard.ScoreboardService;
+import dev.yolexpi.ultimateeconomy.tablist.TablistConfig;
+import dev.yolexpi.ultimateeconomy.tablist.TablistService;
 import java.nio.file.Path;
 import org.bukkit.Material;
 import org.bukkit.command.PluginCommand;
@@ -33,6 +35,7 @@ public final class UltimateEconomyPlugin extends JavaPlugin {
     private MoneyService moneyService;
     private SellService sellService;
     private ScoreboardService scoreboardService;
+    private TablistService tablistService;
     private BukkitTask moneySaveTask;
 
     @Override
@@ -68,6 +71,10 @@ public final class UltimateEconomyPlugin extends JavaPlugin {
         scoreboardService = new ScoreboardService(this, featureService, scoreboardConfig, moneyService);
         scoreboardService.start();
 
+        TablistConfig tablistConfig = TablistConfig.load(dataFolder, getLogger());
+        tablistService = new TablistService(this, featureService, tablistConfig, moneyService);
+        tablistService.start();
+
         getLogger().info("Ultimate Economy enabled with " + featureService.getFeatures().size() + " registered feature(s).");
     }
 
@@ -85,6 +92,10 @@ public final class UltimateEconomyPlugin extends JavaPlugin {
             scoreboardService.shutdown();
             scoreboardService = null;
         }
+        if (tablistService != null) {
+            tablistService.shutdown();
+            tablistService = null;
+        }
         if (moneyService != null) {
             moneyService.save();
             moneyService = null;
@@ -99,6 +110,11 @@ public final class UltimateEconomyPlugin extends JavaPlugin {
         featureService.register(Feature.builder("scoreboard", "Scoreboard",
                         "A live sidebar with money, shards, kills, deaths, playtime and team.",
                         Material.OAK_SIGN)
+                .defaultState(FeatureState.ENABLED)
+                .build());
+        featureService.register(Feature.builder("tablist", "Tablist",
+                        "A live player list with a custom header, footer and player names.",
+                        Material.PLAYER_HEAD)
                 .defaultState(FeatureState.ENABLED)
                 .build());
         featureService.register(Feature.builder("money", "Money",
